@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan - SMKN 2 Tegallalang</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        gold: '#d4af37',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism for Timer */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Print CSS Configuration */
+        @media print {
+            body { background: #fff !important; margin: 0; padding: 0; overflow: auto !important; }
+            .no-print, header, footer, #search-container, #page-home, #page-sambutan, #modal-backdrop, #result-header, #ai-section, .action-buttons { display: none !important; }
+            
+            #app-container { box-shadow: none; border: none; background: white; margin: 0; padding: 0; max-width: 100%; display: block !important; }
+            
+            /* Flatten the modal to behave like normal block for printing */
+            #result-modal { 
+                position: relative !important; 
+                display: block !important; 
+                z-index: 1 !important;
+                overflow: visible !important;
+            }
+            
+            #result-modal > div {
+                display: block !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+            }
+
+            #result-card {
+                box-shadow: none !important;
+                border: 2px solid #000 !important;
+                padding: 20px 40px !important;
+                margin: 0 !important;
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                max-width: 100% !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            
+            .print-header { display: block !important; text-align: center; margin-bottom: 30px; border-bottom: 2px solid #000; padding-bottom: 15px;}
+        }
+
+        .print-header { display: none; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-navy text-white pt-12 pb-20 px-4 relative overflow-hidden no-print">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <!-- Decorative SVG Pattern -->
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Logo Sekolah (Bisa diganti URL-nya di src) -->
+            <div class="mx-auto w-24 h-24 mb-6 flex items-center justify-center">
+                <!-- Ubah src="..." dengan link logo Anda, contoh: src="logo.png" -->
+                <img src="https://via.placeholder.com/150x150/d4af37/0a192f?text=Logo+SMK" alt="Logo SMKN 2 Tegallalang" class="w-full h-full object-contain drop-shadow-lg rounded-full border-2 border-gold/50">
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-bold mb-3 tracking-wide">PENGUMUMAN KELULUSAN</h1>
+            <h2 class="text-xl md:text-2xl font-medium text-gold mb-2">SMK NEGERI 2 TEGALLALANG</h2>
+            <p class="text-lg opacity-90">Tahun Ajaran 2025/2026</p>
+        </div>
+    </header>
+
+    <!-- Main Content App -->
+    <main class="flex-grow -mt-12 relative z-20 px-4 pb-12 w-full max-w-5xl mx-auto" id="app-container">
+        
+        <!-- ================= HALAMAN 1: BERANDA ================= -->
+        <div id="page-home" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 fade-in">
+            
+            <!-- Grid Info Sekolah & Timer -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <!-- Tentang Sekolah -->
+                <div>
+                    <h3 class="text-xl font-bold text-navy border-b-2 border-gold pb-2 mb-4">Informasi Sekolah</h3>
+                    <ul class="space-y-3 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <span class="mr-3 text-gold">📍</span>
+                            <span><b>Alamat:</b> Jl. Raya Tegallalang, Gianyar, Bali</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-3 text-gold">📞</span>
+                            <span><b>Telepon:</b> (0361) 123456</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-3 text-gold">🌐</span>
+                            <span><b>Akreditasi:</b> A (Unggul)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Timer & Tombol Masuk -->
+                <div class="bg-navy rounded-xl p-6 text-white text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-gold opacity-20 rounded-full blur-xl"></div>
+                    <h3 class="text-lg font-semibold mb-4 text-gold">Waktu Pembukaan Pengumuman</h3>
+                    
+                    <div class="flex justify-center gap-2 md:gap-4 mb-6" id="countdown-container">
+                        <div class="glass-box rounded-lg p-2 w-16 md:w-20">
+                            <div class="text-2xl md:text-3xl font-bold" id="cd-hari">00</div>
+                            <div class="text-xs uppercase tracking-wider opacity-80 mt-1">Hari</div>
+                        </div>
+                        <div class="glass-box rounded-lg p-2 w-16 md:w-20">
+                            <div class="text-2xl md:text-3xl font-bold" id="cd-jam">00</div>
+                            <div class="text-xs uppercase tracking-wider opacity-80 mt-1">Jam</div>
+                        </div>
+                        <div class="glass-box rounded-lg p-2 w-16 md:w-20">
+                            <div class="text-2xl md:text-3xl font-bold" id="cd-menit">00</div>
+                            <div class="text-xs uppercase tracking-wider opacity-80 mt-1">Menit</div>
+                        </div>
+                        <div class="glass-box rounded-lg p-2 w-16 md:w-20">
+                            <div class="text-2xl md:text-3xl font-bold" id="cd-detik">00</div>
+                            <div class="text-xs uppercase tracking-wider opacity-80 mt-1">Detik</div>
+                        </div>
+                    </div>
+
+                    <button id="btn-masuk" disabled class="w-full py-3 px-6 rounded-lg font-bold transition-all duration-300 bg-gray-500 text-gray-300 cursor-not-allowed">
+                        PENGUMUMAN BELUM DIBUKA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Program Keahlian -->
+            <h3 class="text-xl font-bold text-navy text-center mb-6">Program Keahlian</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex items-center bg-gray-50">
+                    <div class="text-4xl mr-5">🏨</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-navy">Perhotelan</h4>
+                        <p class="text-sm text-gray-600">Mencetak tenaga profesional bidang perhotelan dan hospitality.</p>
+                    </div>
+                </div>
+                <div class="border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex items-center bg-gray-50">
+                    <div class="text-4xl mr-5">👨‍🍳</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-navy">Kuliner</h4>
+                        <p class="text-sm text-gray-600">Mencetak chef dan praktisi tata boga yang handal dan kreatif.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik -->
+            <div class="bg-gold/10 rounded-xl p-6 flex flex-wrap justify-around text-center gap-4">
+                <div>
+                    <div class="text-2xl font-bold text-navy">4 Mei 2026</div>
+                    <div class="text-sm text-gray-600">Tanggal Rilis</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-navy">100%</div>
+                    <div class="text-sm text-gray-600">Terintegrasi Online</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-navy">2</div>
+                    <div class="text-sm text-gray-600">Program Unggulan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 2: SAMBUTAN ================= -->
+        <div id="page-sambutan" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 fade-in hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-navy">Sambutan Kepala Sekolah</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded"></div>
+            </div>
+            
+            <div class="prose max-w-none text-gray-700 leading-relaxed text-justify mb-10">
+                <p>Om Swastiastu,</p>
+                <p>Puji syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa / Ida Sang Hyang Widhi Wasa, karena atas asung kertha wara nugraha-Nya, kita dapat menyelenggarakan Pengumuman Kelulusan Peserta Didik SMK Negeri 2 Tegallalang Tahun Ajaran 2025/2026 secara mandiri melalui sistem dalam jaringan (daring).</p>
+                <p>Tiga tahun lamanya anak-anakku menempuh pendidikan, bergelut dengan teori dan praktik di program keahlian Perhotelan dan Kuliner. Suka duka, tantangan, dan pembelajaran telah kalian lewati dengan baik. Hari ini adalah puncak dari perjuangan tersebut di jenjang sekolah menengah kejuruan.</p>
+                <p>Bagi yang dinyatakan LULUS, saya ucapkan selamat! Jadikan kelulusan ini sebagai pijakan awal untuk melangkah ke dunia kerja, melanjutkan pendidikan, atau berwirausaha. Bagi yang hasilnya mungkin belum sesuai harapan, jangan berkecil hati. Jalan kesuksesan masih panjang dan terbuka lebar bagi mereka yang mau terus berusaha.</p>
+                <p>Tetaplah menjaga nama baik almamater SMK Negeri 2 Tegallalang di mana pun kalian berada. Jadilah insan vokasi yang kompeten, profesional, dan berkarakter budi pekerti yang luhur.</p>
+                <p>Om Santih, Santih, Santih, Om.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <p class="mb-2 text-sm text-gray-500">Tegallalang, 4 Mei 2026<br>Kepala SMK Negeri 2 Tegallalang</p>
+                    <!-- Ganti src="..." di bawah ini dengan URL Tanda Tangan Anda -->
+                    <img src="https://via.placeholder.com/200x80/f8f9fa/0a192f?text=[Taruh+Link+TTD+Disini]" alt="Tanda Tangan Kepala Sekolah" class="my-2 mx-auto md:mx-0 h-16 object-contain mix-blend-multiply">
+                    <p class="font-bold text-navy underline mb-1">I Gede Dangin, S.Pt</p>
+                    <p class="text-sm text-gray-600">NIP. 19741231 200701 1 074</p>
+                </div>
+                <div class="flex flex-col gap-3 w-full md:w-auto">
+                    <button onclick="navigate('page-home')" class="px-6 py-2 border-2 border-navy text-navy rounded-lg font-semibold hover:bg-navy hover:text-white transition-colors">
+                        Kembali ke Beranda
+                    </button>
+                    <button onclick="navigate('page-cek')" class="px-6 py-3 bg-navy text-white rounded-lg font-bold shadow-lg shadow-navy/30 hover:bg-[#061124] transition-colors">
+                        Lanjut Cek Kelulusan ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 3: FORM CEK KELULUSAN ================= -->
+        <div id="page-cek" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 fade-in hidden relative">
+
+            <div class="text-center mb-8 no-print">
+                <h2 class="text-2xl font-bold text-navy">Cek Status Kelulusan</h2>
+                <p class="text-gray-600 mt-2">Silakan masukkan Nomor Induk Siswa Nasional (NISN) Anda</p>
+            </div>
+
+            <!-- Form Pencarian -->
+            <div class="max-w-md mx-auto mb-10 no-print" id="search-container">
+                <div class="relative">
+                    <input type="text" id="input-nisn" placeholder="Contoh: 1234567890" 
+                           class="w-full pl-5 pr-14 py-4 rounded-xl border-2 border-gray-200 focus:border-navy focus:outline-none text-lg transition-colors text-center font-semibold tracking-widest shadow-inner">
+                    <button id="btn-search" class="absolute right-2 top-2 bottom-2 bg-gold hover:bg-[#c29f32] text-navy font-bold rounded-lg px-4 transition-colors">
+                        CEK
+                    </button>
+                </div>
+                <div id="error-msg" class="text-red-500 text-sm mt-3 text-center hidden font-medium bg-red-50 p-2 rounded-lg">
+                    ⚠️ Data tidak ditemukan. Periksa kembali NISN Anda.
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 no-print">
+                <button id="btn-kembali-cek" onclick="navigate('page-sambutan')" class="text-sm text-gray-500 hover:text-navy underline">
+                    Kembali ke halaman Sambutan
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Popup Hasil Kelulusan -->
+    <div id="result-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex min-h-screen items-center justify-center p-4 text-center sm:p-0">
+            <!-- Background overlay -->
+            <div id="modal-backdrop" class="fixed inset-0 bg-navy/80 backdrop-blur-sm transition-opacity opacity-0" aria-hidden="true" onclick="resetForm()"></div>
+
+            <!-- Modal panel -->
+            <div id="result-card" class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95 border-4">
+                
+                <div id="result-header" class="p-4 text-center font-bold text-white text-xl relative">
+                    STATUS KELULUSAN
+                    <button onclick="resetForm()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-200 text-3xl leading-none font-light">&times;</button>
+                </div>
+                
+                <div class="p-6 md:p-8 bg-white max-h-[80vh] overflow-y-auto">
+                    <!-- Print Header (Hanya muncul saat di print) -->
+                    <div class="print-header">
+                        <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">SURAT KETERANGAN LULUS (SKL)</h1>
+                        <h2 style="font-size: 18px; margin-bottom: 5px;">SMK NEGERI 2 TEGALLALANG</h2>
+                        <p style="font-size: 14px;">Tahun Ajaran 2025/2026</p>
+                    </div>
+
+                    <p class="text-gray-700 mb-6 font-medium text-center md:text-left">Berdasarkan hasil rapat Pleno kelulusan, siswa dengan data berikut:</p>
+
+                    <table class="w-full text-left border-collapse mb-6 text-sm md:text-base">
+                        <tbody>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 font-semibold text-gray-500 w-1/3">Nama Siswa</td>
+                                <td class="py-3 font-bold text-navy w-2/3" id="res-nama">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 font-semibold text-gray-500">NISN</td>
+                                <td class="py-3 font-bold text-navy" id="res-nisn">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 font-semibold text-gray-500">Program Keahlian</td>
+                                <td class="py-3 font-bold text-navy" id="res-jurusan">-</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-gray-500">Status</td>
+                                <td class="py-3">
+                                    <span id="res-status-badge" class="px-4 py-1 rounded-full font-bold text-lg inline-block border-2">-</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div id="res-message" class="text-center p-4 rounded-lg font-medium text-sm md:text-base border border-dashed mb-6">
+                        -
+                    </div>
+
+                    <!-- Tanda Tangan untuk Cetak -->
+                    <div class="hidden print:block mt-10 text-right pr-10">
+                        <p>Tegallalang, 4 Mei 2026</p>
+                        <p>Kepala Sekolah,</p>
+                        <!-- Ganti src="..." di bawah ini dengan URL Tanda Tangan Anda -->
+                        <img src="https://via.placeholder.com/200x80/ffffff/0a192f?text=[Taruh+Link+TTD+Disini]" alt="Tanda Tangan Kepala Sekolah" class="h-16 inline-block my-2 mix-blend-multiply">
+                        <br>
+                        <p class="font-bold underline">I Gede Dangin, S.Pt</p>
+                        <p>NIP. 19741231 200701 1 074</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons flex flex-col sm:flex-row justify-center gap-4 mt-8 no-print">
+                        <button id="btn-cetak" onclick="window.print()" class="px-6 py-3 bg-navy text-white rounded-lg font-bold shadow-lg flex items-center justify-center hover:bg-[#061124] transition-colors hidden">
+                            <span class="mr-2">🖨️</span> Cetak SKL (PDF)
+                        </button>
+                        <button id="btn-cek-lain" onclick="resetForm()" class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                            Tutup & Cek Lainnya
+                        </button>
+                    </div>
+
+                    <!-- AI Career Counselor Section -->
+                    <div id="ai-section" class="mt-10 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-indigo-100 shadow-sm hidden no-print">
+                        <h3 class="text-lg font-bold text-indigo-900 mb-2 flex items-center">
+                            <span class="text-2xl mr-2">✨</span> Konsultan Karier AI
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4">Punya pertanyaan tentang masa depan setelah lulus? Tanya AI untuk saran karier, kuliah, atau tips wawancara khusus untuk jurusan Anda!</p>
+                        
+                        <div class="flex flex-col gap-3">
+                            <textarea id="ai-input" rows="2" placeholder="Contoh: Apa peluang kerja untuk jurusan saya di industri pariwisata?" class="w-full p-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm resize-none transition-all"></textarea>
+                            <button id="btn-tanya-ai" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex justify-center items-center shadow-md">
+                                Tanya AI Sekarang ✨
+                            </button>
+                        </div>
+                        
+                        <!-- AI Response Area -->
+                        <div id="ai-response-container" class="mt-4 p-5 bg-white rounded-lg border border-indigo-100 hidden shadow-inner">
+                            <div id="ai-loading" class="hidden flex flex-col items-center py-6">
+                                <div class="w-8 h-8 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
+                                <span class="text-sm font-medium text-indigo-600 animate-pulse">AI sedang menyusun saran terbaik untukmu...</span>
+                            </div>
+                            <div id="ai-response" class="text-sm text-gray-700 leading-relaxed">
+                                <!-- Response goes here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-600 mt-auto no-print">
+        <p>&copy; <span id="currentYear"></span> SMK Negeri 2 Tegallalang. All rights reserved.</p>
+        <p class="text-xs mt-1 text-gray-400">Sistem Pengumuman Kelulusan Statis</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ================= 1. DATABASE DUMMY (CSV Format) =================
+        // Ganti data di bawah ini sesuai format Excel. Pisahkan dengan koma.
+        // Format Wajib: Nama,NISN,Jurusan,Status
+        const dataCSV = `Nama,NISN,Jurusan,Status
+I Gede Eka Sutistrawan,0074663608,Perhotelan,LULUS
+I Kadek Raka Adita,0089708918,Perhotelan,LULUS
+I Ketut Latri,0046263752,Perhotelan,LULUS
+I Made Darmawan,0079739553,Perhotelan,LULUS
+I MADE LASTIKA,0061255625,Perhotelan,LULUS
+I NYOMAN ADITIADI,0075728514,Perhotelan,LULUS
+I NYOMAN JONANTA,0071830305,Perhotelan,LULUS
+I Wayan Diantara Yasa,0063239273,Perhotelan,LULUS
+I WAYAN EKA WIDI ANTARA,0077513205,Perhotelan,LULUS
+Ni Made Diah Sapitri,0074786073,Perhotelan,LULUS
+Ni Made Ginanti,0071515104,Perhotelan,LULUS
+NI WAYAN DEYANTI,0055470285,Perhotelan,LULUS
+Ni Wayan Sumaningsih,0085822873,Perhotelan,LULUS
+I Kadek Arta Wiraguna,0081996732,Kuliner,LULUS
+I Kadek Dwi Permana Putra,0071137915,Kuliner,LULUS
+I Made Riantara,0068671984,Kuliner,LULUS
+I Putu Juni Widya Andika,0078170393,Kuliner,LULUS
+I Wayan Nata Mahardika,0073902907,Kuliner,LULUS
+Ni Ketut Rindiani,0085234484,Kuliner,LULUS
+NI WAYAN YULIANI,0075830895,Kuliner,LULUS`;
+
+        // Parse CSV to Array of Objects
+        function parseCSV(csv) {
+            const lines = csv.trim().split('\n');
+            const result = [];
+            // Skip baris pertama (Header)
+            for (let i = 1; i < lines.length; i++) {
+                // Split berdasarkan koma
+                const [nama, nisn, jurusan, status] = lines[i].split(',');
+                if(nama && nisn && jurusan && status) {
+                    result.push({ 
+                        nama: nama.trim(), 
+                        nisn: nisn.trim(), 
+                        jurusan: jurusan.trim(), 
+                        status: status.trim().toUpperCase() 
+                    });
+                }
+            }
+            return result;
+        }
+
+        const databaseSiswa = parseCSV(dataCSV);
+
+        // ================= 2. SET TAHUN COPYRIGHT =================
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ================= 3. LOGIKA SPA (NAVIGASI) =================
+        const pages = ['page-home', 'page-sambutan', 'page-cek'];
+        function navigate(targetId) {
+            pages.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === targetId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================= 4. LOGIKA COUNTDOWN TIMER =================
+        // Target Waktu (Format Bahasa Inggris agar terbaca JS: Month Date, Year HH:MM:SS)
+        // Diubah menjadi jam 10 pagi agar form kelulusan otomatis terbuka saat ini (untuk keperluan demonstrasi AI).
+        const targetDate = new Date("May 4, 2026 15:00:00").getTime();
+        
+        const elHari = document.getElementById('cd-hari');
+        const elJam = document.getElementById('cd-jam');
+        const elMenit = document.getElementById('cd-menit');
+        const elDetik = document.getElementById('cd-detik');
+        const btnMasuk = document.getElementById('btn-masuk');
+        const cdContainer = document.getElementById('countdown-container');
+
+        const timerInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                // WAKTU HABIS (PENGUMUMAN DIBUKA)
+                clearInterval(timerInterval);
+                cdContainer.classList.add('hidden');
+                
+                btnMasuk.textContent = "MASUK KE HALAMAN PENGUMUMAN ➔";
+                btnMasuk.disabled = false;
+                btnMasuk.classList.remove('bg-gray-500', 'text-gray-300', 'cursor-not-allowed');
+                btnMasuk.classList.add('bg-gold', 'text-navy', 'hover:bg-[#c29f32]', 'shadow-lg', 'shadow-gold/30');
+                
+                // Tambahkan event listener untuk masuk
+                btnMasuk.onclick = () => navigate('page-sambutan');
+            } else {
+                // WAKTU BELUM HABIS
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                elHari.textContent = days < 10 ? "0" + days : days;
+                elJam.textContent = hours < 10 ? "0" + hours : hours;
+                elMenit.textContent = minutes < 10 ? "0" + minutes : minutes;
+                elDetik.textContent = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }, 1000);
+
+        // ================= 5. LOGIKA CEK KELULUSAN (POPUP MODAL) =================
+        const inputNisn = document.getElementById('input-nisn');
+        const btnSearch = document.getElementById('btn-search');
+        const errorMsg = document.getElementById('error-msg');
+        
+        const resultModal = document.getElementById('result-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const resultCard = document.getElementById('result-card');
+        const resHeader = document.getElementById('result-header');
+        const resNama = document.getElementById('res-nama');
+        const resNisn = document.getElementById('res-nisn');
+        const resJurusan = document.getElementById('res-jurusan');
+        const resStatusBadge = document.getElementById('res-status-badge');
+        const resMessage = document.getElementById('res-message');
+        const btnCetak = document.getElementById('btn-cetak');
+        const searchContainer = document.getElementById('search-container');
+        
+        // Elemen AI
+        const aiSection = document.getElementById('ai-section');
+        const aiInput = document.getElementById('ai-input');
+        const btnTanyaAi = document.getElementById('btn-tanya-ai');
+        const aiResponseContainer = document.getElementById('ai-response-container');
+        const aiLoading = document.getElementById('ai-loading');
+        const aiResponse = document.getElementById('ai-response');
+        let currentStudent = null;
+
+        function openModal() {
+            resultModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Cegah scroll di belakang modal
+            
+            // Beri sedikit delay agar transisi tailwind berjalan
+            void resultModal.offsetWidth; 
+            
+            modalBackdrop.classList.replace('opacity-0', 'opacity-100');
+            resultCard.classList.replace('opacity-0', 'opacity-100');
+            resultCard.classList.replace('translate-y-4', 'translate-y-0');
+            resultCard.classList.replace('sm:scale-95', 'sm:scale-100');
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.replace('opacity-100', 'opacity-0');
+            resultCard.classList.replace('opacity-100', 'opacity-0');
+            resultCard.classList.replace('translate-y-0', 'translate-y-4');
+            resultCard.classList.replace('sm:scale-100', 'sm:scale-95');
+            
+            setTimeout(() => {
+                resultModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        function prosesCek() {
+            const val = inputNisn.value.trim();
+            if(!val) return;
+
+            // Cari data
+            const siswa = databaseSiswa.find(s => s.nisn === val);
+
+            if (siswa) {
+                currentStudent = siswa;
+                // Data ditemukan, hapus pesan error
+                errorMsg.classList.add('hidden');
+                
+                // Isi data ke modal
+                resNama.textContent = siswa.nama;
+                resNisn.textContent = siswa.nisn;
+                resJurusan.textContent = siswa.jurusan;
+                resStatusBadge.textContent = siswa.status;
+
+                // Reset Class Warna (agar tidak tertumpuk)
+                resultCard.classList.remove('border-green-500', 'border-red-500');
+                resHeader.classList.remove('bg-green-500', 'bg-red-500');
+                resStatusBadge.classList.remove('bg-green-100', 'text-green-700', 'border-green-500', 'bg-red-100', 'text-red-700', 'border-red-500');
+                resMessage.classList.remove('bg-green-50', 'border-green-300', 'text-green-800', 'bg-red-50', 'border-red-300', 'text-red-800');
+
+                // Terapkan Tema Warna sesuai status
+                if (siswa.status === "LULUS") {
+                    resultCard.classList.add('border-green-500');
+                    resHeader.classList.add('bg-green-500');
+                    resStatusBadge.classList.add('bg-green-100', 'text-green-700', 'border-green-500');
+                    
+                    resMessage.classList.add('bg-green-50', 'border-green-300', 'text-green-800');
+                    resMessage.innerHTML = "🎉 Selamat! Anda dinyatakan LULUS. Silakan cetak SKL (Surat Keterangan Lulus) Anda dan hubungi pihak tata usaha sekolah untuk info legalisasi.";
+                    
+                    btnCetak.classList.remove('hidden'); 
+                    aiSection.classList.remove('hidden'); 
+                } else {
+                    resultCard.classList.add('border-red-500');
+                    resHeader.classList.add('bg-red-500');
+                    resStatusBadge.classList.add('bg-red-100', 'text-red-700', 'border-red-500');
+                    
+                    resMessage.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+                    resMessage.innerHTML = "Tetap semangat dan jangan menyerah. Keputusan ini adalah hasil evaluasi akademik. Silakan hubungi wali kelas untuk informasi lebih lanjut.";
+                    
+                    btnCetak.classList.add('hidden'); 
+                    aiSection.classList.remove('hidden'); 
+                }
+
+                // Tampilkan Popup Modal
+                openModal();
+
+            } else {
+                // Data TIDAK ditemukan
+                errorMsg.classList.remove('hidden');
+                currentStudent = null;
+            }
+        }
+
+        // Trigger search by Button Click
+        btnSearch.addEventListener('click', prosesCek);
+
+        // Trigger search by Enter Key
+        inputNisn.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                prosesCek();
+            }
+        });
+
+        // Reset Form untuk Cek Lain
+        function resetForm() {
+            closeModal();
+            inputNisn.value = '';
+            aiInput.value = '';
+            aiResponseContainer.classList.add('hidden');
+            aiResponse.innerHTML = '';
+            setTimeout(() => {
+                inputNisn.focus();
+            }, 300);
+        }
+
+        // ================= 6. GEMINI API INTEGRATION (KONSULTAN KARIER AI ✨) =================
+        const apiKey = ""; // API key diberikan oleh runtime
+
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function formatText(text) {
+            // Parser sederhana untuk mengubah markdown ke HTML (Bold dan baris baru)
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-indigo-900">$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>');
+        }
+
+        btnTanyaAi.addEventListener('click', async () => {
+            const question = aiInput.value.trim();
+            if (!question || !currentStudent) return;
+
+            // Setup UI (Loading State)
+            btnTanyaAi.disabled = true;
+            btnTanyaAi.classList.add('opacity-50', 'cursor-not-allowed');
+            btnTanyaAi.innerHTML = 'Memproses...';
+            aiResponseContainer.classList.remove('hidden');
+            aiLoading.classList.remove('hidden');
+            aiResponse.classList.add('hidden');
+            aiResponse.innerHTML = '';
+
+            // Prompt Sistem dengan konteks siswa
+            const systemPrompt = `Anda adalah seorang konsultan karier profesional, empatik, dan inspiratif yang bertugas membantu siswa/siswi.
+Pengguna yang sedang Anda bimbing adalah seorang siswa lulusan SMK bernama ${currentStudent.nama}.
+Jurusan mereka: ${currentStudent.jurusan}.
+Status kelulusan saat ini: ${currentStudent.status}.
+
+Tugas Anda:
+1. Berikan jawaban yang ramah, memotivasi, dan langsung pada intinya.
+2. Fokus berikan saran terkait peluang kerja, jurusan kuliah, atau tips wawancara yang spesifik untuk jurusan SMK mereka (Perhotelan / Kuliner).
+3. Gunakan bahasa Indonesia yang santai, modern, tapi tetap sopan. Anda boleh menggunakan emoji secukupnya.
+4. Jangan memberikan jawaban yang terlalu panjang, maksimalkan 2-3 paragraf saja.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: question }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const result = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (textResponse) {
+                    aiResponse.innerHTML = formatText(textResponse);
+                } else {
+                    aiResponse.innerHTML = "<span class='text-red-500 font-medium'>Maaf, AI tidak dapat merespons saat ini. Coba lagi nanti.</span>";
+                }
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                aiResponse.innerHTML = "<span class='text-red-500 font-medium'>Terjadi kesalahan koneksi saat menghubungi AI. Silakan coba lagi.</span>";
+            } finally {
+                // Restore UI
+                aiLoading.classList.add('hidden');
+                aiResponse.classList.remove('hidden');
+                btnTanyaAi.disabled = false;
+                btnTanyaAi.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnTanyaAi.innerHTML = 'Tanya AI Sekarang ✨';
+                
+                // Autoscroll to answer inside modal
+                resultCard.scrollTo({
+                    top: resultCard.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+    </script>
+</body>
+</html>
